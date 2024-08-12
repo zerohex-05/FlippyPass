@@ -54,3 +54,6 @@ dkms.conf
 
 # Executables
 **.fap
+
+# Cache
+**.ufbt/
