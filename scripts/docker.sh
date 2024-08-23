@@ -1,5 +1,9 @@
 clear
-echo "Building Docker Image"
+echo "Building: Builder Image"
 docker build . \
     -t flipper-dev \
-    -f docker/Dockerfile
+    -f docker/builder/Dockerfile
+echo "Building: UI image"
+docker build . \
+    -t ui-builder \
+    -f docker/ui-builder/Dockerfile
