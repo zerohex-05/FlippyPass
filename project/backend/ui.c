@@ -76,6 +76,9 @@ void ui_draw(Canvas* canvas, void* ctx) {
     case 1: // About Me
         ui_p_about(canvas);
         break;
+    case 2: // Create Password
+        ui_p_view(canvas, manager);
+        break;
     }
 }
 void ui_p_mainmenu(Canvas* canvas, uiManager* manager) {
@@ -111,6 +114,9 @@ void ui_p_mainmenu(Canvas* canvas, uiManager* manager) {
         case Ok:
             
             switch(manager->selection) {
+            case 0: // View Passwords
+                manager->page = 2;
+                break;
             case 3: // About Me
                 manager->page = 1;
                 break;
@@ -143,6 +149,40 @@ void ui_p_about(Canvas* canvas) {
 
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 3, 32, "Manager for the Flipper-Zero.");
+}
+void ui_p_view(Canvas* canvas, uiManager* manager){
+    canvas_set_font(canvas, FontPrimary);
+    canvas_draw_str(canvas, 2, 11, "FlippyPass");
+
+    /* canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 15, 23, "Apple");
+
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 15, 33, "Microsoft");
+
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 15, 43, "Google");
+
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 15, 53, "Facebook"); */
+
+    if (manager->press_used) {
+        manager->press_used = false;
+
+        switch (manager->input) {
+        case Up:
+            break;
+        case Down:
+            break;
+        case Ok:
+            break;
+        default:
+            break;
+        }
+    }
+
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 106, 62, "1/1");
 }
 
 void ui_delete(uiManager* manager) {
