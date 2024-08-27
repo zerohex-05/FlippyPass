@@ -87,10 +87,10 @@ void ui_p_mainmenu(Canvas* canvas, uiManager* manager) {
     canvas_draw_str(canvas, 22, 25, "View Passwords");
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 22, 35, "View Archive");
+    canvas_draw_str(canvas, 22, 45, "View Archive");
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 22, 45, "Create Password");
+    canvas_draw_str(canvas, 22, 35, "Create Password");
 
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 22, 55, "About");
