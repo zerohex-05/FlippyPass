@@ -1,5 +1,6 @@
 // Libraries
 #include <furi.h>
+
 #include "ui.h"
 
 // Entry Point
@@ -13,8 +14,14 @@ int32_t flippypass_app(void* p) {
     // Drawwing the UI
     while(ui->running) {
         // Do we want to quit?
-        if (ui->input == Back) {
-            ui->running = false;
+        if (ui->press_used
+        && ui->input == Back) {
+            if(ui->page == 0) {
+                ui->running = false;
+            } else {
+                ui->press_used = false;
+                ui->page = 0;
+            }
         }
 
         // Updating canvas
