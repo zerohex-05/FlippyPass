@@ -16,21 +16,40 @@ uiManager* ui_create() {
     // Creating a canvas
     result->canvas = view_port_alloc();
     view_port_draw_callback_set(result->canvas, ui_draw, result);
+    view_port_input_callback_set(result->canvas, ui_input, result);
     gui_add_view_port(result->gui, result->canvas, GuiLayerFullscreen);
-
-    // Creating mutex
-    result->mutex = furi_mutex_alloc(FuriMutexTypeNormal);
-    if (!result->mutex) {
-        FURI_LOG_E(TAG, "Failed to create Mutex\r\n");
-        free(result);
-        return NULL;
-    }
-
-    // Creating event queue
-    result->event_queue = furi_message_queue_alloc(8, sizeof(InputEvent));
 
     // Returning the UI Manager
     return result;
+}
+
+void ui_input(InputEvent* event, void* ctx) {
+    // Turning the context back into the UI Manager
+    uiManager* manager = (uiManager*)ctx;
+
+    // Getting input
+    switch(event->key) {
+    case InputKeyUp:
+        manager->input = Up;
+        break;
+    case InputKeyDown:
+        manager->input = Down;
+        break;
+    case InputKeyLeft:
+        manager->input = Left;
+        break;
+    case InputKeyRight:
+        manager->input = Right;
+        break;
+    case InputKeyOk:
+        manager->input = Ok;
+        break;
+    case InputKeyBack:
+        manager->input = Back;
+        break;
+    default:
+        break;
+    }
 }
 
 void ui_draw(Canvas* canvas, void* ctx) {
@@ -67,11 +86,9 @@ void ui_p_mainmenu(Canvas* canvas) {
 }
 
 void ui_delete(uiManager* manager) {
-    furi_message_queue_free(manager->event_queue);
     view_port_enabled_set(manager->canvas, false);
     gui_remove_view_port(manager->gui, manager->canvas);
     view_port_free(manager->canvas);
     furi_record_close(RECORD_GUI);
-    furi_mutex_free(manager->mutex);
     free(manager);
 }

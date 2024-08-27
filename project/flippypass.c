@@ -11,24 +11,14 @@ int32_t flippypass_app(void* p) {
     uiManager* ui = ui_create();
 
     // Drawwing the UI
-    InputEvent event;
     while(ui->running) {
-        // Getting the input event
-        FuriStatus status = furi_message_queue_get(ui->event_queue, &event, 100);
-        furi_mutex_acquire(ui->mutex, FuriWaitForever);
-
-        if (status == FuriStatusOk) {
-            if (event.key == InputKeyBack) {
-                ui->running = false;
-                return 0;
-            }
-        } else {
-            FURI_LOG_D(TAG, "Event Timeout");
+        // Do we want to quit?
+        if (ui->input == Back) {
+            ui->running = false;
         }
 
         // Updating canvas
         view_port_update(ui->canvas);
-        furi_mutex_release(ui->mutex);
     }
 
     // Cleanup

@@ -9,12 +9,19 @@
 
 // Structures
 typedef struct {
-    FuriMessageQueue* event_queue;
-    FuriMutex* mutex;
     ViewPort* canvas;
     Gui* gui;
-    int page;
+    enum ui_input {
+        Up,
+        Down,
+        Left,
+        Right,
 
+        Ok,
+        Back
+    } input;
+
+    int page;
     bool running;
 } uiManager;
 
@@ -22,7 +29,7 @@ typedef struct {
 uiManager* ui_create();
 
 // Functions
-void ui_timer(void* event_queue);
+void ui_input(InputEvent* event, void* ctx);
 
 void ui_draw(Canvas* canvas, void* ctx);
 void ui_p_mainmenu(Canvas* canvas);
