@@ -20,4 +20,4 @@ Launch the application, go through some basic setup options, and you're set for 
 
 ## Building
 
-### To Be Determined
+To build this project, just run `./scripts/docker.sh && ./scripts/build.sh` and you're all set! The *.fap* file will be placed in the *build/* directory.
