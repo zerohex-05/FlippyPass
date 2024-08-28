@@ -1,10 +1,11 @@
 // Header
 #include "pass.h"
+#include <furi.h>
 
 // Constructors
-password* pass_create(char* name, char* user, char* phrase, int folder) {
+Password* pass_create(char* name, char* user, char* phrase, int folder) {
     // Creating a new instance of a password
-    password* result = malloc(sizeof(password));
+    Password* result = malloc(sizeof(Password));
 
     // Setting data
     result->name = name;
@@ -15,18 +16,8 @@ password* pass_create(char* name, char* user, char* phrase, int folder) {
     // Returning result
     return result;
 }
-password* pass_load(char* path) {
-    // Creating a new instance of a password
-    password* result = malloc(sizeof(password));
-
-    // Not using path right now
-    UNUSED(path);
-
-    // Return Result
-    return result;
-}
 
 // Functions
-void pass_delete(password* pass){
+void pass_delete(Password* pass){
     free(pass);
 }

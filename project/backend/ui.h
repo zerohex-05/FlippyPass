@@ -9,9 +9,12 @@
 
 #include "app.h"
 #include "pass.h"
+#include "store.h"
 
 // Structures
 typedef struct {
+    FStorage* store;
+
     ViewPort* canvas;
     Gui* gui;
     enum ui_input {
@@ -30,19 +33,19 @@ typedef struct {
     bool running;
     bool press_used;
     bool press_avail;
-} uiManager;
+} UIManager;
 
 // Constructors
-uiManager* ui_create();
+UIManager* ui_create();
 
 // Functions
 void ui_input(InputEvent* event, void* ctx);
 
 void ui_draw(Canvas* canvas, void* ctx);
-void ui_p_mainmenu(Canvas* canvas, uiManager* manager);
+void ui_p_mainmenu(Canvas* canvas, UIManager* manager);
 void ui_p_about(Canvas* canvas);
-void ui_p_view(Canvas* canvas, uiManager* manager);
+void ui_p_view(Canvas* canvas, UIManager* manager);
 
-void ui_delete(uiManager* manager);
+void ui_delete(UIManager* manager);
 
 #endif

@@ -2,9 +2,12 @@
 #include "ui.h"
 
 // Functions
-uiManager* ui_create() {
+UIManager* ui_create() {
     // Creating the UI Manager
-    uiManager* result = malloc(sizeof(uiManager));
+    UIManager* result = malloc(sizeof(UIManager));
+
+    // Creating Storage
+    result->store = store_load();
 
     // Defining basic variables
     result->running = true;
@@ -29,7 +32,7 @@ uiManager* ui_create() {
 
 void ui_input(InputEvent* event, void* ctx) {
     // Turning the context back into the UI Manager
-    uiManager* manager = (uiManager*)ctx;
+    UIManager* manager = (UIManager*)ctx;
 
     // Getting input
     if (event->type == InputTypePress
@@ -66,7 +69,7 @@ void ui_input(InputEvent* event, void* ctx) {
 
 void ui_draw(Canvas* canvas, void* ctx) {
     // Context into Result
-    uiManager* manager = (uiManager*)ctx;
+    UIManager* manager = (UIManager*)ctx;
 
     // Switching page
     switch(manager->page){
@@ -81,7 +84,7 @@ void ui_draw(Canvas* canvas, void* ctx) {
         break;
     }
 }
-void ui_p_mainmenu(Canvas* canvas, uiManager* manager) {
+void ui_p_mainmenu(Canvas* canvas, UIManager* manager) {
     // Menu Options
     canvas_set_font(canvas, FontPrimary);
     canvas_draw_str(canvas, 2, 11, "FlippyPass");
@@ -150,7 +153,7 @@ void ui_p_about(Canvas* canvas) {
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 3, 32, "Manager for the Flipper-Zero.");
 }
-void ui_p_view(Canvas* canvas, uiManager* manager){
+void ui_p_view(Canvas* canvas, UIManager* manager){
     canvas_set_font(canvas, FontPrimary);
     canvas_draw_str(canvas, 2, 11, "FlippyPass");
 
@@ -165,6 +168,9 @@ void ui_p_view(Canvas* canvas, uiManager* manager){
 
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 15, 53, "Facebook"); */
+
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 15, 23, manager->store->data);
 
     if (manager->press_used) {
         manager->press_used = false;
@@ -185,7 +191,7 @@ void ui_p_view(Canvas* canvas, uiManager* manager){
     canvas_draw_str(canvas, 106, 62, "1/1");
 }
 
-void ui_delete(uiManager* manager) {
+void ui_delete(UIManager* manager) {
     view_port_enabled_set(manager->canvas, false);
     gui_remove_view_port(manager->gui, manager->canvas);
     view_port_free(manager->canvas);

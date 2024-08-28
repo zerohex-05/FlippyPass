@@ -9,7 +9,7 @@ int32_t flippypass_app(void* p) {
     UNUSED(p);
 
     // Creating the UI struct
-    uiManager* ui = ui_create();
+    UIManager* ui = ui_create();
 
     // Drawwing the UI
     while(ui->running) {

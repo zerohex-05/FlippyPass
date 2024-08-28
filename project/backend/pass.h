@@ -3,7 +3,7 @@
 #define H_PASS
 
 // Libraries
-#include <furi.h>
+#include "store.h"
 
 // Structures
 typedef struct {
@@ -12,13 +12,12 @@ typedef struct {
     char* phrase;
 
     int folder;
-} password;
+} Password;
 
 // Constructors
-password* pass_create(char* name, char* user, char* phrase, int folder);
-password* pass_load(char* path);
+Password* pass_create(char* name, char* user, char* phrase, int folder);
 
 // Functions
-void pass_delete(password* pass);
+void pass_delete(Password* pass);
 
 #endif
