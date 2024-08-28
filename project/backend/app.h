@@ -4,6 +4,6 @@
 
 // Constants
 #define TAG "FlippyPass"
-#define PATH "/ext/apps_data/flippypass/user.dat"
+#define PATH EXT_PATH("apps_data/flippypass")
 
 #endif

@@ -7,7 +7,14 @@ UIManager* ui_create() {
     UIManager* result = malloc(sizeof(UIManager));
 
     // Creating Storage
-    result->store = store_load();
+    result->store = store_load();    
+
+    // Wait, do we need to register?
+    if (!result->store->valid) {
+        FURI_LOG_E(TAG, "You are not registered!");
+        store_save("Hello, World");
+        FURI_LOG_I(TAG, "Created new user.");
+    } 
 
     // Defining basic variables
     result->running = true;
@@ -64,6 +71,16 @@ void ui_input(InputEvent* event, void* ctx) {
         }
     } else if (event->type == InputTypeRelease) {
         manager->press_avail = true;
+    }
+}
+void ui_quit(UIManager* manager) {
+    if (!(manager->press_used && manager->input == Back)) {return;}
+
+    if(manager->page == 0) {
+        manager->running = false;
+    } else {
+        manager->press_used = false;
+        manager->page = 0;
     }
 }
 
@@ -192,6 +209,7 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
 }
 
 void ui_delete(UIManager* manager) {
+    store_unload(manager->store);
     view_port_enabled_set(manager->canvas, false);
     gui_remove_view_port(manager->gui, manager->canvas);
     view_port_free(manager->canvas);

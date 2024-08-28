@@ -40,6 +40,7 @@ UIManager* ui_create();
 
 // Functions
 void ui_input(InputEvent* event, void* ctx);
+void ui_quit(UIManager* manager);
 
 void ui_draw(Canvas* canvas, void* ctx);
 void ui_p_mainmenu(Canvas* canvas, UIManager* manager);
