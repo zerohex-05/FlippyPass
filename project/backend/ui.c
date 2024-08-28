@@ -7,14 +7,18 @@ UIManager* ui_create() {
     UIManager* result = malloc(sizeof(UIManager));
 
     // Creating Storage
-    result->store = store_load();    
+    result->store = store_load("Data");    
 
     // Wait, do we need to register?
     if (!result->store->valid) {
         FURI_LOG_E(TAG, "You are not registered!");
-        store_save("Hello, World");
+
+        store_save("Data", "Hello, World");
+
         FURI_LOG_I(TAG, "Created new user.");
-    } 
+    } else {
+        FURI_LOG_I(TAG, "File Contains: %s", result->store->data);
+    }
 
     // Defining basic variables
     result->running = true;
