@@ -13,8 +13,8 @@ typedef struct {
 } FStorage;
 
 // Constructors
-FStorage* store_load();
-void store_save(char* data);
+FStorage* store_load(char* type);
+void store_save(char* type, char* data);
 
 // Functions
 void store_unload(FStorage* store);
