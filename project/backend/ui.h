@@ -13,8 +13,6 @@
 
 // Structures
 typedef struct {
-    FStorage* store;
-
     ViewPort* canvas;
     Gui* gui;
     enum ui_input {
@@ -31,7 +29,7 @@ typedef struct {
     int page;
 
     bool running;
-    bool press_used;
+    bool is_pressing;
     bool press_avail;
 } UIManager;
 

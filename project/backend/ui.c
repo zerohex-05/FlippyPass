@@ -6,27 +6,13 @@ UIManager* ui_create() {
     // Creating the UI Manager
     UIManager* result = malloc(sizeof(UIManager));
 
-    // Creating Storage
-    result->store = store_load("Data");    
-
-    // Wait, do we need to register?
-    if (!result->store->valid) {
-        FURI_LOG_E(TAG, "You are not registered!");
-
-        store_save("Data", "Hello, World");
-
-        FURI_LOG_I(TAG, "Created new user.");
-    } else {
-        FURI_LOG_I(TAG, "File Contains: %s", result->store->data);
-    }
-
     // Defining basic variables
     result->running = true;
     result->selection = 0;
     result->page = 0;
 
     result->press_avail = true;
-    result->press_used = false;
+    result->is_pressing = false;
 
     // Creating a GUI
     result->gui = furi_record_open(RECORD_GUI);
@@ -49,7 +35,7 @@ void ui_input(InputEvent* event, void* ctx) {
     if (event->type == InputTypePress
     && manager->press_avail) {
         manager->press_avail = false;
-        manager->press_used = true;
+        manager->is_pressing = true;
         
         switch(event->key) {
         case InputKeyUp:
@@ -78,12 +64,12 @@ void ui_input(InputEvent* event, void* ctx) {
     }
 }
 void ui_quit(UIManager* manager) {
-    if (!(manager->press_used && manager->input == Back)) {return;}
+    if (!(manager->is_pressing && manager->input == Back)) {return;}
 
     if(manager->page == 0) {
         manager->running = false;
     } else {
-        manager->press_used = false;
+        manager->is_pressing = false;
         manager->page = 0;
     }
 }
@@ -123,9 +109,9 @@ void ui_p_mainmenu(Canvas* canvas, UIManager* manager) {
     canvas_draw_str(canvas, 22, 55, "About");
 
     // Cursor
-    if(manager->press_used) {
+    if(manager->is_pressing) {
         // We used a press
-        manager->press_used = false;
+        manager->is_pressing = false;
 
         // Reacting
         switch (manager->input){
@@ -190,11 +176,13 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 15, 53, "Facebook"); */
 
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 15, 23, manager->store->data);
+    // Loading data storage
 
-    if (manager->press_used) {
-        manager->press_used = false;
+    canvas_set_font(canvas, FontSecondary);
+    canvas_draw_str(canvas, 15, 23, "TODO: Create Manager");
+
+    if (manager->is_pressing) {
+        manager->is_pressing = false;
 
         switch (manager->input) {
         case Up:
@@ -213,7 +201,6 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
 }
 
 void ui_delete(UIManager* manager) {
-    store_unload(manager->store);
     view_port_enabled_set(manager->canvas, false);
     gui_remove_view_port(manager->gui, manager->canvas);
     view_port_free(manager->canvas);

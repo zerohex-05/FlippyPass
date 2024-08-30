@@ -21,14 +21,13 @@ void store_folder_init() {
     furi_record_close(RECORD_STORAGE);
 }
 
-// Constructors
-FStorage* store_load(char* type) {
+// Functions
+char* store_load(char* type) {
     // Init Folders
     store_folder_init();
 
     // Allocating memory for storage struct
-    FStorage* result = malloc(sizeof(FStorage));
-    result->valid = false;
+    char* result = malloc(sizeof(char));
 
     // Reading storage
     Storage* _storage = furi_record_open(RECORD_STORAGE);
@@ -38,33 +37,31 @@ FStorage* store_load(char* type) {
 
     // Memory issue?
     if (!_format || !_data) {
-        result->data = "Storage Memory Allication Issue";
-        FURI_LOG_E(TAG, result->data);
-        return result;
+        FURI_LOG_E(TAG, "Storage Memory Allication Issue");
+        return NULL;
     }
 
     // Opening file
     if (!flipper_format_file_open_existing(_format, PATH)) {
-        result->data = "Sorry, please register.";
-        FURI_LOG_E(TAG, result->data);
+        FURI_LOG_E(TAG, "Sorry, please register.");
 
         // Cleaning up
         furi_string_free(_data);
         flipper_format_free(_format);
         furi_record_close(RECORD_STORAGE);
-        return result;
+        return NULL;
     } 
     
     // Reading data from file
     if (!flipper_format_read_string(_format, type, _data)) {
-        result->data = "Couldn't read data";
-        FURI_LOG_E(TAG, result->data);
+        FURI_LOG_E(TAG, "Couldn't read data");
+        return NULL;
     }
 
     // Copy data into result
     const char* _cstr_data = furi_string_get_cstr(_data);
-    result->data = malloc(strlen(_cstr_data) + 1);
-    strcpy(result->data, _cstr_data);
+    result = malloc(strlen(_cstr_data) + 1);
+    strcpy(result, _cstr_data);
 
     // Free the original string
     furi_string_free(_data);
@@ -73,13 +70,9 @@ FStorage* store_load(char* type) {
     flipper_format_free(_format);
     furi_record_close(RECORD_STORAGE);
 
-    // We're valid!
-    result->valid = true;
-
     // Returning result
     return result;
 }
-
 void store_save(char* type, char* data) {
     // Creating new file
     Storage* _storage = furi_record_open(RECORD_STORAGE);
@@ -119,11 +112,4 @@ void store_save(char* type, char* data) {
     furi_string_free(_data);
     flipper_format_free(_format);
     furi_record_close(RECORD_STORAGE);
-}
-
-// Functions
-void store_unload(FStorage* store) {
-    // Cleaning up memory
-    free(store->data);
-    free(store);
 }
