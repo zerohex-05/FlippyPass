@@ -19,6 +19,7 @@ typedef struct {
 Manager* manager_create();
 
 // Functions
+void manager_switchpage(Manager* manager, int dir);
 void manager_loadnames(Manager* manager, int page);
 void manager_delete(Manager* manager);
 
