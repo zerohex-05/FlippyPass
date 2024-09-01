@@ -6,6 +6,10 @@ UIManager* ui_create() {
     // Creating the UI Manager
     UIManager* result = malloc(sizeof(UIManager));
 
+    // Creating the manager
+    result->manager = manager_create();
+    manager_loadnames(result->manager, result->page);
+
     // Defining basic variables
     result->running = true;
     result->selection = 0;
@@ -176,10 +180,13 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 15, 53, "Facebook"); */
 
-    // Loading data storage
-
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 15, 23, "TODO: Create Manager");
+    // Counting through password names
+    for (int i = 0; i < 4; i++) {
+        if (manager->manager->names[i] != NULL) {
+            canvas_set_font(canvas, FontSecondary);
+            canvas_draw_str(canvas, 15, 23 + (i * 10), manager->manager->names[i]);
+        }
+    }
 
     if (manager->is_pressing) {
         manager->is_pressing = false;

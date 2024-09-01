@@ -8,8 +8,7 @@
 #include <gui/icon.h>
 
 #include "app.h"
-#include "pass.h"
-#include "store.h"
+#include "manager.h"
 
 // Structures
 typedef struct {
@@ -24,6 +23,8 @@ typedef struct {
         Ok,
         Back
     } input;
+
+    Manager* manager;
 
     int selection;
     int page;
