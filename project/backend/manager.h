@@ -12,6 +12,7 @@
 // Structures
 typedef struct {
     char* names[4];
+    int page;
 } Manager;
 
 // Constructors

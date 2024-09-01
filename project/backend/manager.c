@@ -41,16 +41,15 @@ Manager* manager_create() {
     // Creating result in memory
     Manager* result = malloc(sizeof(Manager));
 
+    // Storing password
+    result->page = 0;
+
     // Returning manager
     return result;
 }
 
 // Functions
 void manager_loadnames(Manager* manager, int page){
-    // Relieving unused parameters
-    UNUSED(manager);
-    UNUSED(page);
-
     // Loading the next four passwords
     char* data = store_load("Data");
 
@@ -59,15 +58,29 @@ void manager_loadnames(Manager* manager, int page){
     char** split = split_string(data, '|', &count);
 
     // Temporary variables
+    int i_pass = 0;
+    int i_name = 0;
 
     // Going through split string
     for (int i = 0; i < count; i++) {
         // Checking if it's the 4th number
         if (i % 4 == 0) {
-            FURI_LOG_I(TAG, "\nName:");
-        }
+            // It's another password!
+            i_pass++;
 
-        FURI_LOG_I(TAG, "(%i): %s", i, split[i]);
+            // Is it on our page?
+            if (i_pass > page * 4
+            && i_pass <= (page * 4) + 4) {
+                // Adding it to the array!
+                manager->names[i_name] = split[i];
+
+                // Increasing name index
+                i_name++;
+
+                // DEBUG
+                FURI_LOG_I(TAG, "Added %s to names", split[i]);
+            }
+        }
     }
 
     // Cleanup
@@ -75,5 +88,6 @@ void manager_loadnames(Manager* manager, int page){
     free(data);
 }
 void manager_delete(Manager* manager) {
+    free(manager->names);
     free(manager);
 }

@@ -6,10 +6,6 @@ UIManager* ui_create() {
     // Creating the UI Manager
     UIManager* result = malloc(sizeof(UIManager));
 
-    // Creating the manager
-    result->manager = manager_create();
-    manager_loadnames(result->manager, result->page);
-
     // Defining basic variables
     result->running = true;
     result->selection = 0;
@@ -26,6 +22,10 @@ UIManager* ui_create() {
     view_port_draw_callback_set(result->canvas, ui_draw, result);
     view_port_input_callback_set(result->canvas, ui_input, result);
     gui_add_view_port(result->gui, result->canvas, GuiLayerFullscreen);
+
+    // Creating the manager
+    result->manager = manager_create();
+    manager_loadnames(result->manager, result->manager->page);
 
     // Returning the UI Manager
     return result;
