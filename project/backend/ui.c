@@ -1,6 +1,50 @@
 // Header
 #include "ui.h"
 
+// Functions - Private
+void int_to_str(int num, char* str) {
+    int i = 0;
+    int is_negative = 0;
+
+    // Handle 0 explicitly
+    if (num == 0) {
+        str[i++] = '0';
+        str[i] = '\0';
+        return;
+    }
+
+    // Handle negative numbers
+    if (num < 0) {
+        is_negative = 1;
+        num = -num;
+    }
+
+    // Process each digit
+    while (num != 0) {
+        str[i++] = (num % 10) + '0';
+        num = num / 10;
+    }
+
+    // If the number was negative, append '-'
+    if (is_negative) {
+        str[i++] = '-';
+    }
+
+    // Append the null terminator
+    str[i] = '\0';
+
+    // Reverse the string
+    int start = 0;
+    int end = i - 1;
+    while (start < end) {
+        char temp = str[start];
+        str[start] = str[end];
+        str[end] = temp;
+        start++;
+        end--;
+    }
+}
+
 // Functions
 UIManager* ui_create() {
     // Creating the UI Manager
@@ -11,8 +55,8 @@ UIManager* ui_create() {
     result->selection = 0;
     result->page = 0;
 
-    result->press_avail = true;
-    result->is_pressing = false;
+    result->p_avail = true;
+    result->p_ready = false;
 
     // Creating a GUI
     result->gui = furi_record_open(RECORD_GUI);
@@ -36,10 +80,11 @@ void ui_input(InputEvent* event, void* ctx) {
     UIManager* manager = (UIManager*)ctx;
 
     // Getting input
-    if (event->type == InputTypePress
-    && manager->press_avail) {
-        manager->press_avail = false;
-        manager->is_pressing = true;
+    if ((event->type == InputTypePress
+    || event->type == InputTypeShort)
+    && manager->p_avail) {
+        manager->p_avail = false;
+        manager->p_ready = true;
         
         switch(event->key) {
         case InputKeyUp:
@@ -63,17 +108,19 @@ void ui_input(InputEvent* event, void* ctx) {
         default:
             break;
         }
-    } else if (event->type == InputTypeRelease) {
-        manager->press_avail = true;
+    }
+    if (event->type == InputTypeRelease) {
+        manager->p_avail = true;
+        manager->input = None;
     }
 }
 void ui_quit(UIManager* manager) {
-    if (!(manager->is_pressing && manager->input == Back)) {return;}
+    if (!(manager->p_ready && manager->input == Back)) {return;}
 
     if(manager->page == 0) {
         manager->running = false;
     } else {
-        manager->is_pressing = false;
+        manager->p_ready = false;
         manager->page = 0;
     }
 }
@@ -113,9 +160,9 @@ void ui_p_mainmenu(Canvas* canvas, UIManager* manager) {
     canvas_draw_str(canvas, 22, 55, "About");
 
     // Cursor
-    if(manager->is_pressing) {
+    if(manager->p_ready) {
         // We used a press
-        manager->is_pressing = false;
+        manager->p_ready = false;
 
         // Reacting
         switch (manager->input){
@@ -168,18 +215,6 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
     canvas_set_font(canvas, FontPrimary);
     canvas_draw_str(canvas, 2, 11, "FlippyPass");
 
-    /* canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 15, 23, "Apple");
-
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 15, 33, "Microsoft");
-
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 15, 43, "Google");
-
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 15, 53, "Facebook"); */
-
     // Counting through password names
     for (int i = 0; i < 4; i++) {
         if (manager->manager->names[i] != NULL) {
@@ -188,13 +223,19 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
         }
     }
 
-    if (manager->is_pressing) {
-        manager->is_pressing = false;
+    if (manager->p_ready) {
+        manager->p_ready = false;
 
         switch (manager->input) {
         case Up:
             break;
         case Down:
+            break;
+        case Left:
+            manager_switchpage(manager->manager, -1);
+            break;
+        case Right:
+            manager_switchpage(manager->manager, 1);
             break;
         case Ok:
             break;
@@ -203,11 +244,15 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
         }
     }
 
+    char page[12];
+    int_to_str(manager->manager->page, page + 1);
+
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 106, 62, "1/1");
+    canvas_draw_str(canvas, 106, 62, page);
 }
 
 void ui_delete(UIManager* manager) {
+    manager_delete(manager->manager);
     view_port_enabled_set(manager->canvas, false);
     gui_remove_view_port(manager->gui, manager->canvas);
     view_port_free(manager->canvas);

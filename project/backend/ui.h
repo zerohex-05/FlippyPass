@@ -21,7 +21,9 @@ typedef struct {
         Right,
 
         Ok,
-        Back
+        Back,
+
+        None
     } input;
 
     Manager* manager;
@@ -30,8 +32,8 @@ typedef struct {
     int page;
 
     bool running;
-    bool is_pressing;
-    bool press_avail;
+    bool p_avail;
+    bool p_ready;
 } UIManager;
 
 // Constructors

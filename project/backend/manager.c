@@ -58,6 +58,11 @@ void manager_switchpage(Manager* manager, int dir) {
     
     // Loading names
     manager_loadnames(manager, manager->page);
+
+    // Too far?
+    if (manager->names[0][0] == '\0') {
+        manager_switchpage(manager, -1);
+    }
 }
 void manager_loadnames(Manager* manager, int page){
     // DEBUG
@@ -117,6 +122,12 @@ void manager_loadnames(Manager* manager, int page){
                 // Too big?
                 if (i_name > 3) {break;}
             }
+        }
+    }
+
+    if (i_name < 4) {
+        for (int i = i_name; i < 4; i++) {
+            manager->names[i] = "\0";
         }
     }
 
