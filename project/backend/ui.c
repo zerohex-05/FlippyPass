@@ -137,8 +137,11 @@ void ui_draw(Canvas* canvas, void* ctx) {
     case 1: // About Me
         ui_p_about(canvas);
         break;
-    case 2: // Create Password
+    case 2: // View Passwords
         ui_p_view(canvas, manager);
+        break;
+    case 3: // View Password
+        ui_p_vpass(canvas, manager);
         break;
     }
 }
@@ -211,7 +214,7 @@ void ui_p_about(Canvas* canvas) {
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 3, 32, "Manager for the Flipper-Zero.");
 }
-void ui_p_view(Canvas* canvas, UIManager* manager){
+void ui_p_view(Canvas* canvas, UIManager* manager) {
     canvas_set_font(canvas, FontPrimary);
     canvas_draw_str(canvas, 2, 11, "FlippyPass");
 
@@ -256,6 +259,9 @@ void ui_p_view(Canvas* canvas, UIManager* manager){
 
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 106, 62, page);
+}
+void ui_p_vpass(Canvas* canvas, UIManager* manager) {
+    // TODO: Do this after figuring out how to select password
 }
 
 void ui_delete(UIManager* manager) {

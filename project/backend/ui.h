@@ -47,6 +47,7 @@ void ui_draw(Canvas* canvas, void* ctx);
 void ui_p_mainmenu(Canvas* canvas, UIManager* manager);
 void ui_p_about(Canvas* canvas);
 void ui_p_view(Canvas* canvas, UIManager* manager);
+void ui_p_vpass(Canvas* canvas, UIManager* manager);
 
 void ui_delete(UIManager* manager);
 
