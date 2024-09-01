@@ -21,6 +21,9 @@ int32_t flippypass_app(void* p) {
 
         // Updating canvas
         view_port_update(ui->canvas);
+
+        // Delay?
+        furi_delay_ms(100);
     }
 
     // Cleanup
