@@ -248,6 +248,10 @@ void ui_p_view(Canvas* canvas, UIManager* manager) {
             manager_switchpage(manager->manager, 1);
             break;
         case Ok:
+            char* pass_name = manager->manager->names[manager->selection];
+            manager_loadpass(manager->manager, pass_name);
+
+            manager->page = 3;
             break;
         default:
             break;
@@ -262,6 +266,8 @@ void ui_p_view(Canvas* canvas, UIManager* manager) {
 }
 void ui_p_vpass(Canvas* canvas, UIManager* manager) {
     // TODO: Do this after figuring out how to select password
+    UNUSED(canvas);
+    UNUSED(manager);
 }
 
 void ui_delete(UIManager* manager) {

@@ -134,7 +134,55 @@ void manager_loadnames(Manager* manager, int page){
     // Cleanup
     free(split);
 }
+void manager_loadpass(Manager* manager, char* name) {
+    // Freeing previous password
+    if (manager->current != NULL) {
+        free(manager->current);
+    }
+
+    // DEBUG
+    FURI_LOG_I(TAG, "Loading password of name %s", name);
+
+    // Loading password string
+    char* data = store_load("Data");
+
+    // Splitting string
+    int count = 0;
+    char** split = split_string(data, '|', &count);
+
+    // Unloading data
+    free(data);
+
+    // Going through string to grab data
+    for(int i = 0; i < count; i++) {
+        // Is it a multiple of four?
+        if (i % 4 == 0) {
+            // Does the password name match?
+            if (!strcmp(name, split[i])) {
+                // Setting the new current password
+                manager->current = pass_create(
+                    name, 
+                    split[i+1], 
+                    split[i+2], 
+                    0);
+
+                // Break!
+                break;
+            }
+        }
+    }
+
+    // Cleanup
+    free(split);
+
+    // DEBUG
+    FURI_LOG_D(TAG, "Loaded Password: %s, %s, %s", manager->current->name, manager->current->user, manager->current->phrase);
+}
 void manager_delete(Manager* manager) {
-    free(manager->names);
+    for(int i = 0; i < 4; i++) {
+        free(manager->names[i]);
+    }
+
+    free(manager->current);
     free(manager);
 }
