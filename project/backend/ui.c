@@ -153,11 +153,11 @@ void FP_Scene_Enter_View(void* context) {
     );
     dialog_ex_set_left_button_text(
         app->dialog,
-        "Pass"
+        "Show"
     );
     dialog_ex_set_center_button_text(
         app->dialog,
-        "BadUSB"
+        "Send"
     );
 
     // Left & Right
