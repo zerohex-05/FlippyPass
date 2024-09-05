@@ -25,10 +25,10 @@ typedef struct {
 } FP_App;
 
 // Constructors
-FP_App* fp_app_create();
+FP_App* fp_app_init();
 
 // Functions
 void fp_app_run(FP_App* app);
-void fp_app_delete(FP_App* app);
+void fp_app_free(FP_App* app);
 
 #endif

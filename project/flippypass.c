@@ -17,13 +17,13 @@ int32_t flippypass_app(void* p) {
     debug_template();
 
     // Creating App
-    FP_App* app = fp_app_create();
+    FP_App* app = fp_app_init();
 
     // Running app
     fp_app_run(app);
 
     // Cleanup
-    fp_app_delete(app);
+    fp_app_free(app);
     
     // Exit App
     return 0;

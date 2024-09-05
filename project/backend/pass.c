@@ -3,7 +3,7 @@
 #include <furi.h>
 
 // Constructors
-Password* pass_create(char* name, char* user, char* phrase, int folder) {
+Password* pass_init(char* name, char* user, char* phrase, int folder) {
     // Creating a new instance of a password
     Password* result = malloc(sizeof(Password));
 
@@ -18,6 +18,6 @@ Password* pass_create(char* name, char* user, char* phrase, int folder) {
 }
 
 // Functions
-void pass_delete(Password* pass){
+void pass_free(Password* pass){
     free(pass);
 }

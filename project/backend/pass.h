@@ -15,9 +15,9 @@ typedef struct {
 } Password;
 
 // Constructors
-Password* pass_create(char* name, char* user, char* phrase, int folder);
+Password* pass_init(char* name, char* user, char* phrase, int folder);
 
 // Functions
-void pass_delete(Password* pass);
+void pass_free(Password* pass);
 
 #endif

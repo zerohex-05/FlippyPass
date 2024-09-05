@@ -37,7 +37,7 @@ char** split_string(const char* str, char delimiter, int* count) {
 }
 
 // Constructors
-Manager* manager_create() {
+Manager* manager_init() {
     // Creating result in memory
     Manager* result = malloc(sizeof(Manager));
 
@@ -160,7 +160,7 @@ void manager_loadpass(Manager* manager, char* name) {
             // Does the password name match?
             if (!strcmp(name, split[i])) {
                 // Setting the new current password
-                manager->current = pass_create(
+                manager->current = pass_init(
                     name, 
                     split[i+1], 
                     split[i+2], 
@@ -178,7 +178,7 @@ void manager_loadpass(Manager* manager, char* name) {
     // DEBUG
     FURI_LOG_D(TAG, "Loaded Password: %s, %s, %s", manager->current->name, manager->current->user, manager->current->phrase);
 }
-void manager_delete(Manager* manager) {
+void manager_free(Manager* manager) {
     for(int i = 0; i < 4; i++) {
         free(manager->names[i]);
     }

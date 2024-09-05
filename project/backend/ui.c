@@ -158,7 +158,7 @@ bool FP_SceneManager_Callback_Navigation(void* context) {
 }
 
 // Constructors
-FP_App* fp_app_create() {
+FP_App* fp_app_init() {
     // Allocate memory for new app variable
     FP_App* result = malloc(sizeof(FP_App));
 
@@ -203,7 +203,7 @@ void fp_app_run(FP_App* app) {
     /* Post Application */
     furi_record_close(RECORD_GUI);
 }
-void fp_app_delete(FP_App* app) {
+void fp_app_free(FP_App* app) {
     // Freeing stuff from memory
     scene_manager_free(app->scene_manager);
     view_dispatcher_remove_view(app->view_dispatcher, FP_View_Submenu);

@@ -18,12 +18,12 @@ typedef struct {
 } Manager;
 
 // Constructors
-Manager* manager_create();
+Manager* manager_init();
 
 // Functions
 void manager_switchpage(Manager* manager, int dir);
 void manager_loadnames(Manager* manager, int page);
 void manager_loadpass(Manager* manager, char* name);
-void manager_delete(Manager* manager);
+void manager_free(Manager* manager);
 
 #endif
