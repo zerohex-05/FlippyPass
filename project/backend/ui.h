@@ -10,7 +10,7 @@
 #include <gui/scene_manager.h>
 #include <gui/view_dispatcher.h>
 
-#include <gui/modules/menu.h>
+#include <gui/modules/submenu.h>
 #include <gui/modules/popup.h>
 
 #include "app.h"
@@ -20,7 +20,7 @@
 typedef struct {
     SceneManager* scene_manager;
     ViewDispatcher* view_dispatcher;
-    Menu* menu;
+    Submenu* submenu;
     Popup* popup;
 } FP_App;
 
