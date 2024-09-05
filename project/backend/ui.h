@@ -22,6 +22,8 @@ typedef struct {
     ViewDispatcher* view_dispatcher;
     Submenu* submenu;
     Popup* popup;
+
+    Manager* manager;
 } FP_App;
 
 // Constructors
