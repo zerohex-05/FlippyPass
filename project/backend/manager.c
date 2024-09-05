@@ -128,9 +128,6 @@ void manager_loadpass(Manager* manager, char* name) {
 
     // Cleanup
     free(split);
-
-    // DEBUG
-    FURI_LOG_D(TAG, "Loaded Password: %s, %s, %s", manager->current->name, manager->current->user, manager->current->phrase);
 }
 void manager_free(Manager* manager) {
     for(int i = 0; i < manager->count; i++) {
