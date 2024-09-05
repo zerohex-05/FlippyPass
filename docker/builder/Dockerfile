@@ -14,7 +14,7 @@ RUN apt install -y curl wget python3 python3-pip
 RUN pip install ufbt --break-system-packages
 
 ## Copying compile script
-COPY docker/flipper-dev.sh /bin/flipper-dev.sh
+COPY docker/builder/flipper-dev.sh /bin/flipper-dev.sh
 RUN chmod +x /bin/flipper-dev.sh
 
 # RUNTIME #

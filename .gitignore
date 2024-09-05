@@ -55,5 +55,8 @@ dkms.conf
 # Executables
 **.fap
 
+# IDEs
+*.vscode
+
 # Cache
 **.ufbt/
