@@ -13,6 +13,7 @@
 #include <gui/modules/dialog_ex.h>
 #include <gui/modules/submenu.h>
 #include <gui/modules/popup.h>
+#include <gui/modules/variable_item_list.h>
 
 #include "app.h"
 #include "manager.h"
@@ -21,6 +22,7 @@
 typedef struct {
     SceneManager* scene_manager;
     ViewDispatcher* view_dispatcher;
+    VariableItemList* varitemlist;
     DialogEx* dialog;
     Submenu* submenu;
     Popup* popup;
