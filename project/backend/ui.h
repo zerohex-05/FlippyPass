@@ -14,6 +14,7 @@
 #include <gui/modules/submenu.h>
 #include <gui/modules/popup.h>
 #include <gui/modules/variable_item_list.h>
+#include <gui/modules/text_box.h>
 
 #include "app.h"
 #include "manager.h"
@@ -25,9 +26,11 @@ typedef struct {
     VariableItemList* varitemlist;
     DialogEx* dialog;
     Submenu* submenu;
+    TextBox* textbox;
     Popup* popup;
 
     Manager* manager;
+    char* temp;
 } FP_App;
 
 // Constructors
