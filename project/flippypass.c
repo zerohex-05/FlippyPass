@@ -14,7 +14,7 @@ int32_t flippypass_app(void* p) {
     UNUSED(p);
 
     // Saving to a default file:
-    debug_template();
+    //debug_template();
 
     // Creating App
     FP_App* app = fp_app_init();

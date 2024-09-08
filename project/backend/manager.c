@@ -35,9 +35,32 @@ char** split_string(const char* str, char delimiter, int* count) {
 
     return result;
 }
+void string_append(char* first, const char* second) {
+    // Get to the end of string 1
+    while (*first) {
+        ++first;
+    }
+    
+    // Copying Strings
+    while (*second) {
+        *first++ = *second++;
+    }
+}
 void manager_loadnames(Manager* manager){
     // Loading the names of all passwords
     char* data = store_load("Data");
+
+    // Do we not have any passwords?
+    if (!data) {
+        // DEBUG
+        FURI_LOG_D(TAG, "No passwords found.");
+
+        // Creating names
+        manager->names = malloc(sizeof(char*));
+
+        // Returning
+        return;
+    }
 
     // Splitting string
     int count = 0;
@@ -88,6 +111,63 @@ Manager* manager_init() {
 }
 
 // Functions
+void manager_savepass(Manager* manager, Password* pass) {
+    // Not using Manager Right Now
+    UNUSED(manager);
+
+    // DEBUG
+    FURI_LOG_D(TAG, "Saving:\nN:%s\nU:%s\nP:%s",
+        pass->name,
+        pass->user,
+        pass->phrase);
+
+    // Our resulting string
+    char* result = store_load("Data");
+    
+    // Is the result empty?
+    if(!result) {
+        // Allocating result
+        result = malloc(sizeof(char*));
+
+        // Setting stuff
+        string_append(result, pass->name);
+        string_append(result, "|");
+        string_append(result, pass->user);
+        string_append(result, "|");
+        string_append(result, pass->phrase);
+        string_append(result, "|0");
+
+        // Saving the data
+        store_save("Data", result);
+
+        // Cleanup
+        free(result);
+        free(pass);
+    } else {
+        // Our new stuff
+        char* new_addon = malloc(sizeof(char*));
+
+        // Adding the Name
+        string_append(new_addon, "|");
+        string_append(new_addon, pass->name);
+        string_append(new_addon, "|");
+        string_append(new_addon, pass->user);
+        string_append(new_addon, "|");
+        string_append(new_addon, pass->phrase);
+        string_append(new_addon, "|0");
+
+        // Appending addon to result
+        string_append(result, new_addon);
+
+        // Saving the data
+        store_save("Data", result);
+
+        // Cleanup
+        free(new_addon);
+        free(result);
+        free(pass);
+    }
+}
 void manager_loadpass(Manager* manager, char* name) {
     // Freeing previous password
     if (manager->current != NULL) {

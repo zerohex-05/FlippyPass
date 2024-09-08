@@ -21,6 +21,7 @@ typedef struct {
 Manager* manager_init();
 
 // Functions
+void manager_savepass(Manager* manager, Password* pass);
 void manager_loadpass(Manager* manager, char* name);
 void manager_free(Manager* manager);
 

@@ -15,6 +15,7 @@
 #include <gui/modules/popup.h>
 #include <gui/modules/variable_item_list.h>
 #include <gui/modules/text_box.h>
+#include <gui/modules/text_input.h>
 
 #include "app.h"
 #include "manager.h"
@@ -24,12 +25,14 @@ typedef struct {
     SceneManager* scene_manager;
     ViewDispatcher* view_dispatcher;
     VariableItemList* varitemlist;
+    TextInput* textinput;
     DialogEx* dialog;
     Submenu* submenu;
     TextBox* textbox;
     Popup* popup;
 
     Manager* manager;
+    int selection;
     char* temp;
 } FP_App;
 
