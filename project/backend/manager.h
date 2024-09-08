@@ -12,6 +12,7 @@
 // Structures
 typedef struct {
     Password* current;
+    Password* new;
 
     char** names;
     int count;

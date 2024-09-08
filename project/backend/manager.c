@@ -36,6 +36,9 @@ char** split_string(const char* str, char delimiter, int* count) {
     return result;
 }
 void string_append(char* first, const char* second) {
+    // Store first index
+    char* i_first = first;
+
     // Get to the end of string 1
     while (*first) {
         ++first;
@@ -45,6 +48,9 @@ void string_append(char* first, const char* second) {
     while (*second) {
         *first++ = *second++;
     }
+
+    // Reset index
+    first = i_first;
 }
 void manager_loadnames(Manager* manager){
     // Loading the names of all passwords
