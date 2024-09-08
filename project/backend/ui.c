@@ -528,7 +528,7 @@ bool FP_Scene_Event_Create(void* context, SceneManagerEvent event) {
             break;
         case FP_Scene_Create_Event_Done:
             // Save the password
-            manager_savepass(app->manager, app->manager->new);
+            manager_savepass(app->manager->new);
 
             // Reload manager
             manager_free(app->manager);
@@ -548,28 +548,9 @@ bool FP_Scene_Event_Create(void* context, SceneManagerEvent event) {
     return consumed;
 }
 bool FP_Scene_Event_Type(void* context, SceneManagerEvent event) {
-    // Setting context
-    FP_App* app = context;
-    bool consumed = false;
-
-    // Switching based on event
-    if (event.type == SceneManagerEventTypeCustom) {
-        // We consumed it
-        consumed = true;
-
-        UNUSED(app);
-
-        // What to do?
-        switch (event.event) {
-        default:
-            break;
-        }
-    } else {
-        consumed = false;
-    }
-
     // Return result
-    return consumed;
+    UNUSED(context);
+    return event.type == SceneManagerEventTypeCustom;
 }
 
 /* Handlers */

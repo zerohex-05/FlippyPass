@@ -100,16 +100,7 @@ Manager* manager_init() {
 }
 
 // Functions
-void manager_savepass(Manager* manager, Password* pass) {
-    // Not using Manager Right Now
-    UNUSED(manager);
-
-    // DEBUG
-    FURI_LOG_D(TAG, "Saving:\nN:%s\nU:%s\nP:%s",
-        pass->name,
-        pass->user,
-        pass->phrase);
-
+void manager_savepass(Password* pass) {
     // Our resulting string
     char* result = store_load("Data");
     
@@ -206,5 +197,6 @@ void manager_free(Manager* manager) {
     }
 
     free(manager->current);
+    free(manager->new);
     free(manager);
 }
