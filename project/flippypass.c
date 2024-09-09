@@ -1,7 +1,7 @@
 // Libraries
 #include <furi.h>
 
-#include "ui.h"
+#include "ui/ui.h"
 
 // Entry Point
 int32_t flippypass_app(void* p) {

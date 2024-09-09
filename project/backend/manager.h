@@ -5,7 +5,7 @@
 // Libraries
 #include <furi.h>
 
-#include "app.h"
+#include "base.h"
 #include "pass.h"
 #include "store.h"
 
