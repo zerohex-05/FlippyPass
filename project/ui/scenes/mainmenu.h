@@ -1,6 +1,6 @@
 // Define once
-#ifndef H_MAINMENU
-#define H_MAINMENU
+#ifndef H_S_MAINMENU
+#define H_S_MAINMENU
 
 // Libraries
 #include "../app.h"

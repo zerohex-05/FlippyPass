@@ -1,6 +1,6 @@
 // Define once
-#ifndef H_CRED
-#define H_CRED
+#ifndef H_S_CRED
+#define H_S_CRED
 
 // Libraries
 #include "../app.h"

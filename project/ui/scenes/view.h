@@ -1,6 +1,6 @@
 // Define once
-#ifndef H_VIEW
-#define H_VIEW
+#ifndef H_S_VIEW
+#define H_S_VIEW
 
 // Libraries
 #include "../app.h"

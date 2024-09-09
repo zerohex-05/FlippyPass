@@ -1,6 +1,6 @@
 // Define once
-#ifndef H_TYPE
-#define H_TYPE
+#ifndef H_S_TYPE
+#define H_S_TYPE
 
 // Libraries
 #include "../app.h"

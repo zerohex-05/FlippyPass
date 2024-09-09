@@ -1,6 +1,6 @@
 // Define once
-#ifndef H_SEND
-#define H_SEND
+#ifndef H_S_SEND
+#define H_S_SEND
 
 // Libraries
 #include "../app.h"

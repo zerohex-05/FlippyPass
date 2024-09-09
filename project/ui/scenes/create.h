@@ -1,6 +1,6 @@
 // Define once
-#ifndef H_CREATE
-#define H_CREATE
+#ifndef H_S_CREATE
+#define H_S_CREATE
 
 // Libraries
 #include "../app.h"
