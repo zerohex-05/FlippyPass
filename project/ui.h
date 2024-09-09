@@ -17,8 +17,8 @@
 #include <gui/modules/text_box.h>
 #include <gui/modules/text_input.h>
 
-#include "app.h"
-#include "manager.h"
+#include "backend/app.h"
+#include "backend/manager.h"
 
 // Structures
 typedef struct {
