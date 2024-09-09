@@ -143,6 +143,6 @@ void fp_app_free(FP_App* app) {
     text_box_free(app->textbox);
     submenu_free(app->submenu);
     popup_free(app->popup);
-    free(app->temp);
+    free(app->keyboard);
     free(app);
 }

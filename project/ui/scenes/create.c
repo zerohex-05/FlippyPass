@@ -25,59 +25,49 @@ void FP_Scene_Enter_Create(void* context) {
     submenu_reset(app->submenu);
 
     // Checking if we typed something before
-    if (app->temp) {
-        // Boolean
-        bool is_field = true;
+    if (app->keyboard) {
+        // Did we already start a password?
+        if (!app->manager->new) {
+            app->manager->new = malloc(sizeof(Password));
+        }
 
-        // Checking if it's any of the following:
-        if (!strcmp(app->temp, "Username")) {is_field = false;}
-        if (!strcmp(app->temp, "Password")) {is_field = false;}
-
-        // We're good!
-        if(is_field) {
-            // Did we already start a password?
-            if (!app->manager->new) {
-                app->manager->new = malloc(sizeof(Password));
+        // Checking what we selected
+        switch (app->selection) {
+        case 0: // Name
+            // Does name already exist?
+            if (app->manager->new->name) {
+                free(app->manager->new->name);
             }
 
-            // Checking what we selected
-            switch (app->selection) {
-            case 0: // Name
-                // Does name already exist?
-                if (app->manager->new->name) {
-                    free(app->manager->new->name);
-                }
+            // Copying it
+            app->manager->new->name = malloc(sizeof(char*));
+            strcpy(app->manager->new->name, app->keyboard);
 
-                // Copying it
-                app->manager->new->name = malloc(sizeof(char*));
-                strcpy(app->manager->new->name, app->temp);
-
-                break;
-            case 1: // Username
-                // Does user already exist?
-                if (app->manager->new->user) {
-                    free(app->manager->new->user);
-                }
-
-                // Copying it
-                app->manager->new->user = malloc(sizeof(char*));
-                strcpy(app->manager->new->user, app->temp);
-                break;
-            case 2: // Password
-                // Does phrase already exist?
-                if (app->manager->new->phrase) {
-                    free(app->manager->new->phrase);
-                }
-
-                // Copying it
-                app->manager->new->phrase = malloc(sizeof(char*));
-                strcpy(app->manager->new->phrase, app->temp);
-                break;
+            break;
+        case 1: // Username
+            // Does user already exist?
+            if (app->manager->new->user) {
+                free(app->manager->new->user);
             }
+
+            // Copying it
+            app->manager->new->user = malloc(sizeof(char*));
+            strcpy(app->manager->new->user, app->keyboard);
+            break;
+        case 2: // Password
+            // Does phrase already exist?
+            if (app->manager->new->phrase) {
+                free(app->manager->new->phrase);
+            }
+
+            // Copying it
+            app->manager->new->phrase = malloc(sizeof(char*));
+            strcpy(app->manager->new->phrase, app->keyboard);
+            break;
         }
 
         // Freeing temp
-        free(app->temp);
+        free(app->keyboard);
     }
 
     // Options

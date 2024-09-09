@@ -17,16 +17,19 @@ void FP_Scene_Enter_Cred(void* context) {
     text_box_reset(app->textbox);
 
     // Setting text
-    if (!strcmp(app->temp, "Username")) {
+    switch (app->selection) {
+    case 0: // Username
         text_box_set_text(
             app->textbox,
             app->manager->current->user
         );
-    } else {
+        break;
+    case 1: // Password
         text_box_set_text(
             app->textbox,
             app->manager->current->phrase
         );
+        break;
     }
 
     // Send view to Flipper
@@ -35,9 +38,6 @@ void FP_Scene_Enter_Cred(void* context) {
 void FP_Scene_Exit_Cred(void* context) {
     // Setting context
     FP_App* app = context;
-
-    // Free the temp string
-    free(app->temp);
     
     // Reset menu
     dialog_ex_reset(app->dialog);

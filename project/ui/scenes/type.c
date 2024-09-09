@@ -7,7 +7,7 @@ void FP_Scene_Callback_Type(void* context) {
     FP_App* app = context;
 
     // DEBUG
-    FURI_LOG_D(TAG, "Typed: %s", app->temp);
+    FURI_LOG_D(TAG, "Typed: %s", app->keyboard);
 
     // Going back a page
     scene_manager_previous_scene(app->scene_manager);
@@ -19,15 +19,20 @@ void FP_Scene_Enter_Type(void* context) {
     // Reset view
     text_input_reset(app->textinput);
 
-    // Creating temp string
-    app->temp = malloc(sizeof(char*));
+    // Does the keyboard variable still have something in it?
+    if (app->keyboard) {
+        free(app->keyboard);
+    }
+
+    // Creating keyboard string
+    app->keyboard = malloc(sizeof(char*));
 
     // Setting stuff
     text_input_set_result_callback(
         app->textinput,
         FP_Scene_Callback_Type,
         app,
-        app->temp,
+        app->keyboard,
         255,
         true
     );

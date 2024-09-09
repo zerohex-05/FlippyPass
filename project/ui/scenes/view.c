@@ -69,13 +69,11 @@ bool FP_Scene_Event_View(void* context, SceneManagerEvent event) {
         // What did we press?
         switch (event.event) {
         case FP_Scene_View_Event_Username:
-            app->temp = malloc(sizeof(char*));
-            app->temp = "Username";
+            app->selection = 0;
             scene_manager_next_scene(app->scene_manager, FP_Scene_Cred);
             break;
         case FP_Scene_View_Event_Password:
-            app->temp = malloc(sizeof(char*));
-            app->temp = "Password";
+            app->selection = 1;
             scene_manager_next_scene(app->scene_manager, FP_Scene_Cred);
             break;
         case FP_Scene_View_Event_BadUSB:

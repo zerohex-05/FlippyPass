@@ -54,8 +54,8 @@ typedef struct {
     Popup* popup;
 
     Manager* manager;
+    char* keyboard;
     int selection;
-    char* temp;
 } FP_App;
 
 #endif
