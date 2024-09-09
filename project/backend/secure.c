@@ -29,14 +29,14 @@ void xor_encrypt_decrypt(char* data, char* key){
     }
 }
 
-char* secure_storage_load(SecureStorage* secure_storage, char* tag){
+char* secure_storage_load(SecureStorage* secure_storage, Store_File_Path path, char* tag){
     /* 
         Currently, We will use XOR encryption & XOR decryption. 
         Not too secure but it's simple.
     */
 
     // Loading data from storage
-    char* data = store_load(tag);
+    char* data = store_load(path, tag);
 
     // Is the data empty?
     if (!data) {
@@ -52,12 +52,12 @@ char* secure_storage_load(SecureStorage* secure_storage, char* tag){
     // Returning result
     return data; 
 }
-void secure_storage_save(SecureStorage* secure_storage, char* tag, char* data){
+void secure_storage_save(SecureStorage* secure_storage, Store_File_Path path, char* tag, char* data){
     // Encrypting data
     xor_encrypt_decrypt(data, secure_storage->key);
 
     // Saving it
-    store_save(tag, data);
+    store_save(path, tag, data);
 }
 void secure_storage_free(SecureStorage* secure_storage){
     free(secure_storage->key);

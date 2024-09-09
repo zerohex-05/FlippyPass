@@ -5,6 +5,8 @@
 // Constants
 #define TAG "FlippyPass"
 #define DIR EXT_PATH("apps_data/fpass")
-#define PATH EXT_PATH("apps_data/fpass/data.bin")
+
+#define F_DATA EXT_PATH("apps_data/fpass/data.bin")
+#define F_ARCHIVE EXT_PATH("apps_data/fpass/data.bin")
 
 #endif

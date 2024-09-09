@@ -6,8 +6,14 @@
 #include <furi.h>
 #include "base.h"
 
+// Enums
+typedef enum {
+    Store_File_Path_Data,
+    Store_File_Path_Archive
+} Store_File_Path;
+
 // Functions
-char* store_load(char* type);
-void store_save(char* type, char* data);
+char* store_load(Store_File_Path path, char* type);
+void store_save(Store_File_Path path, char* type, char* data);
 
 #endif

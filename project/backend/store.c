@@ -2,6 +2,9 @@
 #include "store.h"
 #include <flipper_format.h>
 
+// Constants
+#define FILE_PATH_SIZE 128
+
 // Functions - Private
 void store_folder_init() {
     // Opening storage record
@@ -22,7 +25,18 @@ void store_folder_init() {
 }
 
 // Functions
-char* store_load(char* type) {
+char* store_load(Store_File_Path path, char* type) {
+    // Setting file path
+    char* file_path = malloc(sizeof(char) * FILE_PATH_SIZE);
+    switch (path) {
+    case Store_File_Path_Data:
+        file_path = F_DATA;
+        break;
+    case Store_File_Path_Archive:
+        file_path = F_ARCHIVE;
+        break;
+    }
+
     // Init Folders
     store_folder_init();
 
@@ -42,10 +56,10 @@ char* store_load(char* type) {
     }
 
     // DEBUG
-    FURI_LOG_D(TAG, "Opening file at %s", PATH);
+    FURI_LOG_D(TAG, "Opening file at %s", file_path);
 
     // Opening file
-    if (!flipper_format_file_open_existing(_format, PATH)) {
+    if (!flipper_format_file_open_existing(_format, file_path)) {
         FURI_LOG_E(TAG, "Sorry, please register.");
 
         // Cleaning up
@@ -85,7 +99,18 @@ char* store_load(char* type) {
     // Returning result
     return result;
 }
-void store_save(char* type, char* data) {
+void store_save(Store_File_Path path, char* type, char* data) {
+    // Setting file path
+    char* file_path = malloc(sizeof(char) * FILE_PATH_SIZE);
+    switch (path) {
+    case Store_File_Path_Data:
+        file_path = F_DATA;
+        break;
+    case Store_File_Path_Archive:
+        file_path = F_ARCHIVE;
+        break;
+    }
+
     // Creating new file
     Storage* _storage = furi_record_open(RECORD_STORAGE);
     FlipperFormat* _format = flipper_format_file_alloc(_storage);
@@ -101,9 +126,9 @@ void store_save(char* type, char* data) {
     furi_string_set_str(_data, data);
 
     // Opening new file
-    if (!flipper_format_file_open_always(_format, PATH)) {
+    if (!flipper_format_file_open_always(_format, file_path)) {
         // DEBUG
-        FURI_LOG_E(TAG, "Failed to create/open file at %s", PATH);
+        FURI_LOG_E(TAG, "Failed to create/open file at %s", file_path);
 
         // Cleanup
         furi_string_free(_data);
@@ -114,10 +139,10 @@ void store_save(char* type, char* data) {
 
     // Writing string
     if (!flipper_format_write_string(_format, type, _data)) {
-        FURI_LOG_E(TAG, "Failed to write to file at %s", PATH);
+        FURI_LOG_E(TAG, "Failed to write to file at %s", file_path);
         return;
     } else {
-        FURI_LOG_D(TAG, "Successfully wrote to file at %s", PATH);
+        FURI_LOG_D(TAG, "Successfully wrote to file at %s", file_path);
     }
 
     // Closing file
