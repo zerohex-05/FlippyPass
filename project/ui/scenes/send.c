@@ -1,6 +1,9 @@
 // Header
 #include "send.h"
 
+// Libraries
+#include "../../workers/sender.h"
+
 // Functions
 void FP_Scene_Callback_Send(DialogExResult result, void* context) {
     // Setting context
@@ -15,6 +18,10 @@ void FP_Scene_Enter_Send(void* context) {
 
     // Reset view
     dialog_ex_reset(app->dialog);
+
+    // Sender worker
+    FuriHalUsbInterface* usb_mode_prev = sender_init();
+    app->usb_prev_mode = usb_mode_prev;
 
     // Adding dialog content
     dialog_ex_set_header(
@@ -33,11 +40,15 @@ void FP_Scene_Enter_Send(void* context) {
     );
     dialog_ex_set_left_button_text(
         app->dialog,
-        "Username"
+        "User"
+    );
+    dialog_ex_set_center_button_text(
+        app->dialog,
+        "Enter"
     );
     dialog_ex_set_right_button_text(
         app->dialog,
-        "Password"
+        "Pass"
     );
 
     // Setting context and callback
@@ -50,6 +61,13 @@ void FP_Scene_Enter_Send(void* context) {
 void FP_Scene_Exit_Send(void* context) {
     // Setting context
     FP_App* app = context;
+
+    // Exit
+    FuriHalUsbInterface* usb_mode_prev = app->usb_prev_mode;
+    sender_free(usb_mode_prev);
+
+    // Free reference
+    free(usb_mode_prev);
 
     // Reset menu
     submenu_reset(app->submenu);
@@ -68,6 +86,15 @@ bool FP_Scene_Event_Send(void* context, SceneManagerEvent event) {
 
         // What to do?
         switch (event.event) {
+        case DialogExResultLeft: // Username
+            sender_execute(app->manager->current->user);
+            break;
+        case DialogExResultCenter:
+            sender_return();
+            break;
+        case DialogExResultRight: // Password
+            sender_execute(app->manager->current->phrase);
+            break;
         default:
             break;
         }

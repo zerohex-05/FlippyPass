@@ -53,6 +53,7 @@ typedef struct {
     TextBox* textbox;
     Popup* popup;
 
+    void* usb_prev_mode;
     Manager* manager;
     char* keyboard;
     int selection;
