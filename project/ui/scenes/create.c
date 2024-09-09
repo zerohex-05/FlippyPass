@@ -1,6 +1,9 @@
 // Header
 #include "create.h"
 
+// Constants
+#define KEYBOARD_STR_LEN 64
+
 // Structures
 typedef enum {
     FP_Scene_Create_Event_Name,
@@ -34,34 +37,18 @@ void FP_Scene_Enter_Create(void* context) {
         // Checking what we selected
         switch (app->selection) {
         case 0: // Name
-            // Does name already exist?
-            if (app->manager->new->name) {
-                free(app->manager->new->name);
-                app->manager->new->name = malloc(sizeof(char*));
-            }
-
-            // Copying it
+            free(app->manager->new->name);
+            app->manager->new->name = malloc(sizeof(char) * KEYBOARD_STR_LEN);
             strcpy(app->manager->new->name, app->keyboard);
-
             break;
         case 1: // Username
-            // Does user already exist?
-            if (app->manager->new->user) {
-                free(app->manager->new->user);
-                app->manager->new->user = malloc(sizeof(char*));
-            }
-
-            // Copying it
+            free(app->manager->new->user);
+            app->manager->new->user = malloc(sizeof(char) * KEYBOARD_STR_LEN);
             strcpy(app->manager->new->user, app->keyboard);
             break;
         case 2: // Password
-            // Does phrase already exist?
-            if (app->manager->new->phrase) {
-                free(app->manager->new->phrase);
-                app->manager->new->phrase = malloc(sizeof(char*));
-            }
-
-            // Copying it
+            free(app->manager->new->phrase);
+            app->manager->new->phrase = malloc(sizeof(char) * KEYBOARD_STR_LEN);
             strcpy(app->manager->new->phrase, app->keyboard);
             break;
         }

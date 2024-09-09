@@ -35,7 +35,7 @@ void FP_Scene_Enter_Type(void* context) {
     }
 
     // Creating keyboard string
-    app->keyboard = malloc(sizeof(char*) * KEYBOARD_STR_LEN);
+    app->keyboard = malloc(sizeof(char) * KEYBOARD_STR_LEN);
 
     // Setting stuff
     text_input_set_result_callback(
