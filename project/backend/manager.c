@@ -37,7 +37,7 @@ char** split_string(const char* str, char delimiter, int* count) {
 }
 void manager_loadnames(Manager* manager){
     // Loading the names of all passwords
-    char* data = store_load("Data");
+    char* data = secure_storage_load(manager->secure_storage, "Data");
 
     // Do we not have any passwords?
     if (!data) {
@@ -90,6 +90,7 @@ Manager* manager_init() {
     Manager* result = malloc(sizeof(Manager));
 
     // Setting variables
+    result->secure_storage = secure_storage_init("password");
     result->count = 0;
 
     // Loading all names on start
@@ -100,9 +101,9 @@ Manager* manager_init() {
 }
 
 // Functions
-void manager_savepass(Password* pass) {
+void manager_savepass(Manager* manager, Password* pass) {
     // Our resulting string
-    char* result = store_load("Data");
+    char* result = secure_storage_load(manager->secure_storage, "Data");
 
     // Is the result empty?
     if(!result) {
@@ -115,7 +116,7 @@ void manager_savepass(Password* pass) {
         // Saving the data
         char* data = malloc(sizeof(char) * furi_string_size(n_result));
         strcpy(data, furi_string_get_cstr(n_result));
-        store_save("Data", data);
+        secure_storage_save(manager->secure_storage, "Data", data);
 
         // Cleanup
         furi_string_free(n_result);
@@ -130,7 +131,7 @@ void manager_savepass(Password* pass) {
         // Saving the data
         char* data = malloc(sizeof(char) * furi_string_size(new_result));
         strcpy(data, furi_string_get_cstr(new_result));
-        store_save("Data", data);
+        secure_storage_save(manager->secure_storage, "Data", data);
 
         // Cleanup
         furi_string_free(new_result);
@@ -151,7 +152,7 @@ void manager_loadpass(Manager* manager, char* name) {
     FURI_LOG_D(TAG, "Loading password of name %s", name);
 
     // Loading password string
-    char* data = store_load("Data");
+    char* data = secure_storage_load(manager->secure_storage, "Data");
 
     // Splitting string
     int count = 0;

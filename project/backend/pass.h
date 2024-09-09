@@ -3,7 +3,6 @@
 #define H_PASS
 
 // Libraries
-#include "store.h"
 
 // Structures
 typedef struct {

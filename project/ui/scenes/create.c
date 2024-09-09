@@ -134,7 +134,7 @@ bool FP_Scene_Event_Create(void* context, SceneManagerEvent event) {
             break;
         case FP_Scene_Create_Event_Done:
             // Save the password
-            manager_savepass(app->manager->new);
+            manager_savepass(app->manager, app->manager->new);
 
             // Reload manager
             manager_free(app->manager);
