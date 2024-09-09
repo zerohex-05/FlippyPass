@@ -49,6 +49,9 @@ void FP_Scene_Exit_Auth(void* context) {
     // Setting context
     FP_App* app = context;
 
+    // Exit app upon re-enter
+    scene_manager_previous_scene(app->scene_manager);
+
     // Reset menu
     submenu_reset(app->submenu);
 }
