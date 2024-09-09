@@ -76,14 +76,17 @@ bool FP_Scene_Event_MainMenu(void* context, SceneManagerEvent event) {
 
         // What to do?
         switch (event.event) {
-        case FP_Scene_MainMenu_Event_About:
-            scene_manager_next_scene(app->scene_manager, FP_Scene_About);
-            break;
         case FP_Scene_MainMenu_Event_View:
             scene_manager_next_scene(app->scene_manager, FP_Scene_Overview);
             break;
         case FP_Scene_MainMenu_Event_Create:
             scene_manager_next_scene(app->scene_manager, FP_Scene_Create);
+            break;
+        case FP_Scene_MainMenu_Event_Archive:
+            scene_manager_next_scene(app->scene_manager, FP_Scene_Archive);
+            break;
+        case FP_Scene_MainMenu_Event_About:
+            scene_manager_next_scene(app->scene_manager, FP_Scene_About);
             break;
         default:
             break;
