@@ -28,7 +28,7 @@ void FP_Scene_Enter_Create(void* context) {
     if (app->keyboard) {
         // Did we already start a password?
         if (!app->manager->new) {
-            app->manager->new = malloc(sizeof(Password));
+            app->manager->new = pass_init("", "", "", 0);
         }
 
         // Checking what we selected
@@ -37,10 +37,10 @@ void FP_Scene_Enter_Create(void* context) {
             // Does name already exist?
             if (app->manager->new->name) {
                 free(app->manager->new->name);
+                app->manager->new->name = malloc(sizeof(char*));
             }
 
             // Copying it
-            app->manager->new->name = malloc(sizeof(char*));
             strcpy(app->manager->new->name, app->keyboard);
 
             break;
@@ -48,20 +48,20 @@ void FP_Scene_Enter_Create(void* context) {
             // Does user already exist?
             if (app->manager->new->user) {
                 free(app->manager->new->user);
+                app->manager->new->user = malloc(sizeof(char*));
             }
 
             // Copying it
-            app->manager->new->user = malloc(sizeof(char*));
             strcpy(app->manager->new->user, app->keyboard);
             break;
         case 2: // Password
             // Does phrase already exist?
             if (app->manager->new->phrase) {
                 free(app->manager->new->phrase);
+                app->manager->new->phrase = malloc(sizeof(char*));
             }
 
             // Copying it
-            app->manager->new->phrase = malloc(sizeof(char*));
             strcpy(app->manager->new->phrase, app->keyboard);
             break;
         }

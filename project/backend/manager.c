@@ -104,16 +104,21 @@ void manager_savepass(Password* pass) {
     // Our resulting string
     char* result = store_load("Data");
     
+    // Storing important bits from password
+    const char* name = pass->name;
+    const char* user = pass->user;
+    const char* phrase = pass->phrase;
+
+    // Freeing password
+    pass_free(pass);
+
     // Is the result empty?
     if(!result) {
-        // Free prior result
-        free(result);
-
         // Allocating result
         FuriString* n_result = furi_string_alloc();
 
         // Setting stuff
-        furi_string_printf(n_result, "%s|%s|%s|0", pass->name, pass->user, pass->phrase);
+        furi_string_printf(n_result, "%s|%s|%s|0", name, user, phrase);
 
         // Saving the data
         char* data = malloc(sizeof(char));
@@ -123,19 +128,12 @@ void manager_savepass(Password* pass) {
         // Cleanup
         furi_string_free(n_result);
         free(data);
-        free(pass);
     } else {
-        // Our new stuff
-        FuriString* new_addon = furi_string_alloc();
-
-        // Adding the Name
-        furi_string_printf(new_addon, "|%s|%s|%s|0", pass->name, pass->user, pass->phrase);
-
         // New result
         FuriString* new_result = furi_string_alloc();
 
         // Appending addon to result
-        furi_string_printf(new_result, "%s%s", result, furi_string_get_cstr(new_addon));
+        furi_string_printf(new_result, "%s|%s|%s|%s|0", result, name, user, phrase);
 
         // Saving the data
         char* data = malloc(sizeof(char));
@@ -143,11 +141,9 @@ void manager_savepass(Password* pass) {
         store_save("Data", data);
 
         // Cleanup
-        furi_string_free(new_addon);
         furi_string_free(new_result);
         free(result);
         free(data);
-        free(pass);
     }
 }
 void manager_loadpass(Manager* manager, char* name) {
