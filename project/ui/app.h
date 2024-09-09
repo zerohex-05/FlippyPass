@@ -56,7 +56,6 @@ typedef struct {
 
     void* usb_prev_mode;
     Manager* manager;
-    char* enterkey;
     char* keyboard;
     int selection;
 } FP_App;

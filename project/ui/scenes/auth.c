@@ -10,10 +10,10 @@ void FP_Scene_Callback_Auth(void* context) {
     FP_App* app = context;
 
     // Loading manager with key
-    app->manager = manager_init(app->enterkey);
+    app->manager = manager_init(app->keyboard);
 
     // Freeing key
-    free(app->enterkey);
+    free(app->keyboard);
 
     // Going to main menu!
     scene_manager_next_scene(app->scene_manager, FP_Scene_MainMenu);
@@ -26,7 +26,7 @@ void FP_Scene_Enter_Auth(void* context) {
     text_input_reset(app->textinput);
 
     // Creating keyboard string
-    app->enterkey = malloc(sizeof(char) * KEYBOARD_STR_LEN);
+    app->keyboard = malloc(sizeof(char) * KEYBOARD_STR_LEN);
 
     // Setting stuff
     text_input_set_header_text(
@@ -37,7 +37,7 @@ void FP_Scene_Enter_Auth(void* context) {
         app->textinput,
         FP_Scene_Callback_Auth,
         app,
-        app->enterkey,
+        app->keyboard,
         KEYBOARD_STR_LEN,
         true
     );

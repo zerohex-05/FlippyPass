@@ -115,8 +115,14 @@ bool FP_Scene_Event_Create(void* context, SceneManagerEvent event) {
             // Set selection
             app->selection = event.event;
 
+            // Checking if our keyboard already has existing data
+            if (app->keyboard) {
+                free(app->keyboard);
+            }
+
             // Setting the title
-            app->keyboard = malloc(sizeof(char*));
+            app->keyboard = malloc(sizeof(char*) * KEYBOARD_STR_LEN);
+
             switch(app->selection){
             case 0:
                 app->keyboard = "Name";
