@@ -1,13 +1,19 @@
 // Header
 #include "secure.h"
 
+// Constants
+#define KEYBOARD_STR_LEN 64
+
 // Constructors
 SecureStorage* secure_storage_init(char* key){
     // Creating memory for secure storage
     SecureStorage* result = malloc(sizeof(SecureStorage));
 
     // Setting key
-    result->key = key;
+    result->key = malloc(sizeof(char) * KEYBOARD_STR_LEN);
+
+    // Copying key
+    strcpy(result->key, key);
 
     // Return result
     return result;

@@ -136,9 +136,16 @@ bool FP_Scene_Event_Create(void* context, SceneManagerEvent event) {
             // Save the password
             manager_savepass(app->manager, app->manager->new);
 
+            // Saving key
+            char* key = malloc(sizeof(char) * 64);
+            strcpy(key, app->manager->secure_storage->key);
+
             // Reload manager
             manager_free(app->manager);
-            app->manager = manager_init();
+            app->manager = manager_init(key);
+
+            // Freeing key
+            free(key);
 
             // Switching scenes
             scene_manager_previous_scene(app->scene_manager);

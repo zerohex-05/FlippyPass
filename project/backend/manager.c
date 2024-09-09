@@ -85,12 +85,12 @@ void manager_loadnames(Manager* manager){
 }
 
 // Constructors
-Manager* manager_init() {
+Manager* manager_init(char* key) {
     // Creating result in memory
     Manager* result = malloc(sizeof(Manager));
 
     // Setting variables
-    result->secure_storage = secure_storage_init("password");
+    result->secure_storage = secure_storage_init(key);
     result->count = 0;
 
     // Loading all names on start

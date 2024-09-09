@@ -20,7 +20,7 @@ typedef struct {
 } Manager;
 
 // Constructors
-Manager* manager_init();
+Manager* manager_init(char* key);
 
 // Functions
 void manager_savepass(Manager* manager, Password* pass);

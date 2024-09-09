@@ -2,6 +2,7 @@
 #include "app.h"
 
 // Scenes
+#include "scenes/auth.h"
 #include "scenes/mainmenu.h"
 #include "scenes/overview.h"
 #include "scenes/view.h"
@@ -12,6 +13,7 @@
 
 // Handlers
 void (*const FP_Scene_Enter_Handlers[])(void*) = {
+    FP_Scene_Enter_Auth,
     FP_Scene_Enter_MainMenu,
     FP_Scene_Enter_Overview,
     FP_Scene_Enter_View,
@@ -21,6 +23,7 @@ void (*const FP_Scene_Enter_Handlers[])(void*) = {
     FP_Scene_Enter_Type
 };
 bool (*const FP_Scene_Event_Handlers[])(void*, SceneManagerEvent) = {
+    FP_Scene_Event_Auth,
     FP_Scene_Event_MainMenu,
     FP_Scene_Event_Overview,
     FP_Scene_Event_View,
@@ -30,6 +33,7 @@ bool (*const FP_Scene_Event_Handlers[])(void*, SceneManagerEvent) = {
     FP_Scene_Event_Type
 };
 void (*const FP_Scene_Exit_Handlers[])(void*) = {
+    FP_Scene_Exit_Auth,
     FP_Scene_Exit_MainMenu,
     FP_Scene_Exit_Overview,
     FP_Scene_Exit_View,
@@ -74,9 +78,6 @@ FP_App* fp_app_init() {
     // Allocate memory for new app variable
     FP_App* result = malloc(sizeof(FP_App));
 
-    // Initilize the manager
-    result->manager = manager_init();
-
     // Init Scene Manager
     result->scene_manager = scene_manager_alloc(&FP_SceneEventHandlers, result);
 
@@ -118,7 +119,7 @@ void fp_app_run(FP_App* app) {
     view_dispatcher_attach_to_gui(app->view_dispatcher, gui, ViewDispatcherTypeFullscreen);
 
     // Starting scene
-    scene_manager_next_scene(app->scene_manager, FP_Scene_MainMenu);
+    scene_manager_next_scene(app->scene_manager, FP_Scene_Auth);
 
     // Start view dispatcher
     view_dispatcher_run(app->view_dispatcher);

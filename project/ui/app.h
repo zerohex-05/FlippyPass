@@ -30,6 +30,7 @@ typedef enum { FP_View_VariableItemList, FP_View_Submenu, FP_View_TextBox, FP_Vi
 
 /* Scenes */
 typedef enum {
+    FP_Scene_Auth,
     FP_Scene_MainMenu,
     FP_Scene_Overview,
     FP_Scene_View,
@@ -55,6 +56,7 @@ typedef struct {
 
     void* usb_prev_mode;
     Manager* manager;
+    char* enterkey;
     char* keyboard;
     int selection;
 } FP_App;
