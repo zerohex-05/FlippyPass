@@ -128,6 +128,20 @@ bool FP_Scene_Event_Create(void* context, SceneManagerEvent event) {
             // Set selection
             app->selection = event.event;
 
+            // Setting the title
+            app->keyboard = malloc(sizeof(char*));
+            switch(app->selection){
+            case 0:
+                app->keyboard = "Name";
+                break;
+            case 1:
+                app->keyboard = "Username";
+                break;
+            case 2:
+                app->keyboard = "Password";
+                break;
+            }
+
             // Switch to keyboard scene
             scene_manager_next_scene(app->scene_manager, FP_Scene_Type);
             break;

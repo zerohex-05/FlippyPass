@@ -24,6 +24,13 @@ void FP_Scene_Enter_Type(void* context) {
 
     // Does the keyboard variable still have something in it?
     if (app->keyboard) {
+        // It's a title!
+        text_input_set_header_text(
+            app->textinput,
+            app->keyboard
+        );
+
+        // Freeing it in memory
         free(app->keyboard);
     }
 
