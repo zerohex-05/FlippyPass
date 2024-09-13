@@ -58,8 +58,17 @@ bool FP_Scene_Event_Archive(void* context, SceneManagerEvent event){
         // We consumed it
         consumed = true;
 
-        // Not using the app
-        UNUSED(app);
+        // What did we choose?
+        switch (event.event) {
+        case FP_Scene_Archive_Event_Import:
+            scene_manager_next_scene(
+                app->scene_manager,
+                FP_Scene_Import
+            );
+            break;
+        case FP_Scene_Archive_Event_Export:
+            break;
+        }
     } else {
         consumed = false;
     }
