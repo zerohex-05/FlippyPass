@@ -10,7 +10,7 @@ import sys
 import json
 
 # Variables
-file_delimiter = '\v'
+file_delimiter = '\r'
 all_passwords = ""
 
 # Functions

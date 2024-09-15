@@ -21,7 +21,7 @@ bool archive_import(Manager* manager) {
         // Skipping to each password
         if (i % 4 == 0) { 
             // DEBUG
-            FURI_LOG_D(TAG, "(%i) Adding password.", i);
+            FURI_LOG_D(TAG, "(%i, %s) Adding password.", i, split[i]);
 
             // Allocating memory for a password
             Password* new_password = pass_init(

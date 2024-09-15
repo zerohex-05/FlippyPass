@@ -47,8 +47,6 @@ char* secure_storage_load(SecureStorage* secure_storage, Store_File_Path path, c
     // Decrypting it
     xor_encrypt_decrypt(data, secure_storage->key);
 
-    FURI_LOG_D(TAG, "Decrypted: %s", data);
-
     // Returning result
     return data; 
 }
