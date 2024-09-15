@@ -9,4 +9,9 @@
 #define F_DATA EXT_PATH("apps_data/fpass/data.bin")
 #define F_ARCHIVE EXT_PATH("apps_data/fpass/archive.txt")
 
+#define F_DELIMITER '\v'
+
+// Functions
+char** split_string(const char* str, char delimiter, int* count);
+
 #endif

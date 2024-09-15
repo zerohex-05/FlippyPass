@@ -55,6 +55,9 @@ dkms.conf
 # Executables
 **.fap
 
+# Confidential Files
+**/archive.txt
+
 # IDEs
 *.vscode
 

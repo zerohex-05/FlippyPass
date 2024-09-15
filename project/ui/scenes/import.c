@@ -1,6 +1,9 @@
 // Header
 #include "import.h"
 
+// Others
+#include "../../backend/archive.h"
+
 // Functions
 void FP_Scene_Callback_Import(DialogExResult result, void* context){
     // Setting context
@@ -81,13 +84,25 @@ bool FP_Scene_Event_Import(void* context, SceneManagerEvent event){
         // What should we do?
         switch (event.event) {
         case DialogExResultCenter:  // Yes
+            // Importing the passwords
+            bool success = archive_import(app->manager);
+
             // Telling the user it worked!
-            dialog_ex_set_text(
-                app->dialog,
-                "Imported Successfully.",
-                5, 15,
-                AlignLeft, AlignTop
-            );
+            if (success) {
+                dialog_ex_set_text(
+                    app->dialog,
+                    "Imported Successfully.",
+                    5, 15,
+                    AlignLeft, AlignTop
+                );
+            } else {
+                dialog_ex_set_text(
+                    app->dialog,
+                    "Failed to import passwords",
+                    5, 15,
+                    AlignLeft, AlignTop
+                );
+            }
             dialog_ex_set_center_button_text(
                 app->dialog,
                 "Okay"

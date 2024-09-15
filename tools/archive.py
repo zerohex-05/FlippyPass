@@ -10,6 +10,7 @@ import sys
 import json
 
 # Variables
+file_delimiter = '\v'
 all_passwords = ""
 
 # Functions
@@ -39,7 +40,7 @@ def insert_passwords(json_data):
         password = item["login"]["password"]
 
         # Adding it into our password array
-        all_passwords += name + "|" + username + "|" + password + "|0|"
+        all_passwords += name + file_delimiter + username + file_delimiter + password + file_delimiter + "0" + file_delimiter
 def save_data():
     # Global
     global all_passwords

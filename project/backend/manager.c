@@ -2,39 +2,6 @@
 #include "manager.h"
 
 // Functions - Private
-char** split_string(const char* str, char delimiter, int* count) {
-    // Calculate how many substrings will be created
-    int i, numSubstrings = 1;
-    for (i = 0; str[i] != '\0'; i++) {
-        if (str[i] == delimiter) {
-            numSubstrings++;
-        }
-    }
-
-    // Allocate memory for the array of strings
-    char** result = malloc(numSubstrings * sizeof(char*));
-    *count = numSubstrings;
-
-    // Split the string
-    int start = 0, substringIndex = 0;
-    for (i = 0; str[i] != '\0'; i++) {
-        if (str[i] == delimiter) {
-            int length = i - start;
-            result[substringIndex] = malloc((length + 1) * sizeof(char));
-            strncpy(result[substringIndex], str + start, length);
-            result[substringIndex][length] = '\0';
-            start = i + 1;
-            substringIndex++;
-        }
-    }
-    // Add the last substring
-    int length = i - start;
-    result[substringIndex] = malloc((length + 1) * sizeof(char));
-    strncpy(result[substringIndex], str + start, length);
-    result[substringIndex][length] = '\0';
-
-    return result;
-}
 void manager_loadnames(Manager* manager){
     // Loading the names of all passwords
     char* data = secure_storage_load(manager->secure_storage, Store_File_Path_Data, "Data");
@@ -53,7 +20,7 @@ void manager_loadnames(Manager* manager){
 
     // Splitting string
     int count = 0;
-    char** split = split_string(data, '|', &count);
+    char** split = split_string(data, F_DELIMITER, &count);
 
     // Freeing data
     free(data);
@@ -111,7 +78,10 @@ void manager_savepass(Manager* manager, Password* pass) {
         FuriString* n_result = furi_string_alloc();
 
         // Setting stuff
-        furi_string_printf(n_result, "%s|%s|%s|0", pass->name, pass->user, pass->phrase);
+        furi_string_printf(n_result, "%s%c%s%c%s%c0", 
+            pass->name, F_DELIMITER, 
+            pass->user, F_DELIMITER, 
+            pass->phrase, F_DELIMITER);
 
         // Saving the data
         char* data = malloc(sizeof(char) * furi_string_size(n_result));
@@ -126,7 +96,11 @@ void manager_savepass(Manager* manager, Password* pass) {
         FuriString* new_result = furi_string_alloc();
 
         // Appending addon to result
-        furi_string_printf(new_result, "%s|%s|%s|%s|0", result, pass->name, pass->user, pass->phrase);
+        furi_string_printf(new_result, "%s%c%s%c%s%c%s%c0", 
+            result, F_DELIMITER,
+            pass->name, F_DELIMITER,
+            pass->user, F_DELIMITER,
+            pass->phrase, F_DELIMITER);
 
         // Saving the data
         char* data = malloc(sizeof(char) * furi_string_size(new_result));
@@ -156,7 +130,7 @@ void manager_loadpass(Manager* manager, char* name) {
 
     // Splitting string
     int count = 0;
-    char** split = split_string(data, '|', &count);
+    char** split = split_string(data, F_DELIMITER, &count);
 
     // Unloading data
     free(data);
