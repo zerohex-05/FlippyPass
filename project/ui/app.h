@@ -38,8 +38,6 @@ typedef enum {
     FP_Scene_Send,
     FP_Scene_Create,
     FP_Scene_Type,
-    FP_Scene_Archive,
-    FP_Scene_Import,
     FP_Scene_About,
     FP_Scene_Count  // Last Index, says how many scenes there are
 } FP_Scene;

@@ -10,8 +10,6 @@
 #include "scenes/send.h"
 #include "scenes/create.h"
 #include "scenes/type.h"
-#include "scenes/archive.h"
-#include "scenes/import.h"
 
 // Handlers
 void (*const FP_Scene_Enter_Handlers[])(void*) = {
@@ -22,9 +20,7 @@ void (*const FP_Scene_Enter_Handlers[])(void*) = {
     FP_Scene_Enter_Cred,
     FP_Scene_Enter_Send,
     FP_Scene_Enter_Create,
-    FP_Scene_Enter_Type,
-    FP_Scene_Enter_Archive,
-    FP_Scene_Enter_Import
+    FP_Scene_Enter_Type
 };
 bool (*const FP_Scene_Event_Handlers[])(void*, SceneManagerEvent) = {
     FP_Scene_Event_Auth,
@@ -34,9 +30,7 @@ bool (*const FP_Scene_Event_Handlers[])(void*, SceneManagerEvent) = {
     FP_Scene_Event_Cred,
     FP_Scene_Event_Send,
     FP_Scene_Event_Create,
-    FP_Scene_Event_Type,
-    FP_Scene_Event_Archive,
-    FP_Scene_Event_Import
+    FP_Scene_Event_Type
 };
 void (*const FP_Scene_Exit_Handlers[])(void*) = {
     FP_Scene_Exit_Auth,
@@ -46,9 +40,7 @@ void (*const FP_Scene_Exit_Handlers[])(void*) = {
     FP_Scene_Exit_Cred,
     FP_Scene_Exit_Send,
     FP_Scene_Exit_Create,
-    FP_Scene_Exit_Type,
-    FP_Scene_Exit_Archive,
-    FP_Scene_Exit_Import
+    FP_Scene_Exit_Type
 };
 
 // Main Handler

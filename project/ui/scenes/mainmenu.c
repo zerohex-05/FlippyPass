@@ -5,7 +5,6 @@
 typedef enum { 
     FP_Scene_MainMenu_Event_View,
     FP_Scene_MainMenu_Event_Create,
-    FP_Scene_MainMenu_Event_Archive,
     FP_Scene_MainMenu_Event_About
 } FP_Scene_MainMenu_Event;
 
@@ -36,13 +35,6 @@ void FP_Scene_Enter_MainMenu(void* context) {
         app->submenu,
         "Create Password",
         FP_Scene_MainMenu_Event_Create,
-        FP_Scene_Callback_MainMenu,
-        app
-    );
-    submenu_add_item(
-        app->submenu,
-        "Archive Actions",
-        FP_Scene_MainMenu_Event_Archive,
         FP_Scene_Callback_MainMenu,
         app
     );
@@ -81,9 +73,6 @@ bool FP_Scene_Event_MainMenu(void* context, SceneManagerEvent event) {
             break;
         case FP_Scene_MainMenu_Event_Create:
             scene_manager_next_scene(app->scene_manager, FP_Scene_Create);
-            break;
-        case FP_Scene_MainMenu_Event_Archive:
-            scene_manager_next_scene(app->scene_manager, FP_Scene_Archive);
             break;
         case FP_Scene_MainMenu_Event_About:
             scene_manager_next_scene(app->scene_manager, FP_Scene_About);

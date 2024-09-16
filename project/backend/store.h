@@ -8,8 +8,7 @@
 
 // Enums
 typedef enum {
-    Store_File_Path_Data,
-    Store_File_Path_Archive
+    Store_File_Path_Data
 } Store_File_Path;
 
 // Functions

@@ -32,9 +32,6 @@ char* store_load(Store_File_Path path, char* type) {
     case Store_File_Path_Data:
         file_path = F_DATA;
         break;
-    case Store_File_Path_Archive:
-        file_path = F_ARCHIVE;
-        break;
     }
 
     // Init Folders
@@ -105,9 +102,6 @@ void store_save(Store_File_Path path, char* type, char* data) {
     switch (path) {
     case Store_File_Path_Data:
         file_path = F_DATA;
-        break;
-    case Store_File_Path_Archive:
-        file_path = F_ARCHIVE;
         break;
     }
 
