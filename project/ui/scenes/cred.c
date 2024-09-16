@@ -40,7 +40,7 @@ void FP_Scene_Exit_Cred(void* context) {
     FP_App* app = context;
     
     // Reset menu
-    dialog_ex_reset(app->dialog);
+    text_box_reset(app->dialog);
 }
 bool FP_Scene_Event_Cred(void* context, SceneManagerEvent event) {
     // Setting context
